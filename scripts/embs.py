@@ -1,6 +1,7 @@
 """
 Convert the encoder_out precursors into a final embedding form (see `infer_cli.ipynb` notebook for extraction). See the `infer_quickstart.ipynb` for visualization.
 """
+import argparse
 import os
 
 import numpy as np
@@ -47,7 +48,7 @@ def get_parser():
         '--directory', 
         type=str, 
         required=True, 
-        help='The base directory where the extracted saliency files are located.'
+        help='The base directory where the extracted encoder output files are located.'
     )
     parser.add_argument(
         '--split', 

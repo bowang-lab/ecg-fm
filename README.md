@@ -20,7 +20,7 @@ ECG-FM is a foundation model for electrocardiogram (ECG) analysis. Committed to 
 ## Getting Started
 
 ### 🛠️ Installation
-Clone [fairseq_signals](https://github.com/Jwoo5/fairseq-signals) and refer to the requirements and installation section in the top-level README.
+Clone [fairseq_signals](https://github.com/Jwoo5/fairseq-signals) and refer to the requirements and installation section in the top-level README. Note that ECG-FM experiments were run with Python `3.10.6` (even though `fairseq_signals` documents `python<=3.9`).
 
 ### 🚀 Quick Start
 Please refer to our [inference quickstart tutorial](https://github.com/bowang-lab/ECG-FM/blob/main/notebooks/infer_quickstart.ipynb), which outlines inference and visualization pipelines.
@@ -33,6 +33,7 @@ Model checkpoints have been made publicly available for [download on HuggingFace
 
 `mimic_iv_ecg_finetuned.pt`
 - Finetuned from `mimic_iv_ecg_physionet_pretrained.pt` on [MIMIC-IV-ECG v1.0 dataset](https://physionet.org/content/mimic-iv-ecg/1.0/).
+- The 17 output class names (in logit order) are provided in [`data/mimic_iv_ecg/labels/label_def.csv`](data/mimic_iv_ecg/labels/label_def.csv).
 
 ECG-FM has 90.9 million parameters, adopts the wav2vec 2.0 architecture, and was pretrained using the W2V+CMSC+RLM (WCR) method. Further details are available in our [paper](https://arxiv.org/abs/2408.05178).
 
@@ -111,7 +112,7 @@ fairseq-hydra-train \
   ```
 
 ### 🏷️ Labeler
-Functionality for our comphensive free-text pattern matching and knowledge graph-based label manipulation is showcased in the [labeler.ipynb](https://github.com/bowang-lab/ECG-FM/blob/main/notebooks/infer_quickstart.ipynb) notebook.
+Functionality for our comprehensive free-text pattern matching and knowledge graph-based label manipulation is showcased in the [labeler.ipynb](https://github.com/bowang-lab/ECG-FM/blob/main/notebooks/labeler.ipynb) notebook.
 
 ## 💬 Questions
 Inquiries may be directed to kaden.mckeen@mail.utoronto.ca.

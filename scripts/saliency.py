@@ -18,7 +18,7 @@ def main(args):
     # Consider attention weights of the final layer
     attn = saliency[:, -1]
     attn = torch.from_numpy(np.array(attn)).to(args.device)
-    attn_max = attn.max(axis=2).values.squeeze().cpu().detach().numpy()
+    attn_max = attn.max(axis=2).values.cpu().detach().numpy()
     np.save(os.path.join(args.directory, f'attn_max_{args.split}.npy'), attn_max)
 
 def get_parser():
