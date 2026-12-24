@@ -80,7 +80,7 @@ def get_loaders(directory, manifest_file, splits, device):
         manifest = manifests[split]
         manifest.index.name = 'file'
         manifest.reset_index(inplace=True)
-        manifest['save_file'] = manifest['file'].str.split('/').str[-1].replace('_\d+\.mat$', '.mat', regex=True)
+        manifest['save_file'] = manifest['file'].str.split('/').str[-1].replace(r'_\d+\.mat$', '.mat', regex=True)
         manifests[split] = manifest.merge(manifest_all[['save_file', 'idx']], on='save_file', how='left')
 
     # Load targets
@@ -92,9 +92,10 @@ def get_loaders(directory, manifest_file, splits, device):
     # Load inputs (model embeddings)
     inputs = get_inputs(directory, splits, device)
 
-    not_null = ~np.isnan(inputs['test']).any(axis=1)
-    inputs['test'] = inputs['test'][not_null]
-    labels['test'] = labels['test'][not_null]
+    for split in splits:
+        not_null = ~np.isnan(inputs[split]).any(axis=1)
+        inputs[split] = inputs[split][not_null]
+        labels[split] = labels[split][not_null]
 
     # Define data loaders
     datasets = {split: LinearDataset(inputs[split], labels[split]) for split in inputs.keys()}
@@ -393,7 +394,7 @@ def main(args):
     checkpoint_metrics = pd.DataFrame({
         'train_loss': trainer.train_losses,
         'valid_loss': trainer.valid_losses,
-        'valid_auroc': trainer.valid_losses,
+        'valid_auroc': trainer.valid_aurocs,
         'valid_auprc':  trainer.valid_auprcs,
     })
     checkpoint_metrics.index.name = 'checkpoint'

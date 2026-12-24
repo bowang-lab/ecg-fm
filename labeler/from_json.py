@@ -1,4 +1,4 @@
-from typing import List
+from typing import Dict, List
 import os
 import json
 
@@ -55,9 +55,6 @@ def json_to_desc_pat(directory: str) -> List[DescriptorPattern]:
 
         return DescriptorPattern(**pat_data)
 
-    with open(os.path.join(directory, 'desc_pat.json'), 'r') as f:
-        data = json.load(f)
-
     return [form(pat_data) for pat_data in data]
 
 def json_to_split_desc_tem(directory: str) -> List[SplitDescriptorTem]:
@@ -102,7 +99,7 @@ def json_to_traveling_desc_tem(directory: str) -> List[TravelingDescriptorsTem]:
 
     return [TravelingDescriptorsTem(**item) for item in data]
 
-def json_to_uncertainty_map(directory: str) -> List[TravelingDescriptorsTem]:
+def json_to_uncertainty_map(directory: str) -> Dict[str, float]:
     with open(os.path.join(directory, 'uncertainty_map.json'), 'r') as f:
         data = json.load(f)
 
